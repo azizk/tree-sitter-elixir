@@ -9,6 +9,18 @@ a not in b
 #     ^ keyword
 #        ^ variable
 
+case 1 do
+  nil ->
+    0
+    nil
+
+  instance ->
+# ^ variable
+#          ^ operator
+    instance
+#   ^ variable
+end
+
 a not  in b
 # <- variable
 # ^ keyword

@@ -4102,7 +4102,12 @@
                   "type": "CHOICE",
                   "members": [
                     {
-                      "type": "STRING",
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_in"
+                      },
+                      "named": false,
                       "value": "in"
                     },
                     {
@@ -4606,7 +4611,12 @@
           "value": "<|>"
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_in"
+          },
+          "named": false,
           "value": "in"
         },
         {
@@ -6745,6 +6755,10 @@
     {
       "type": "SYMBOL",
       "name": "_before_unary_op"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_in"
     },
     {
       "type": "SYMBOL",

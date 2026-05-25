@@ -29,6 +29,7 @@ enum TokenType {
 
   BEFORE_UNARY_OPERATOR,
 
+  IN,
   NOT_IN,
 
   QUOTED_ATOM_START
@@ -581,6 +582,16 @@ static bool scan(TSLexer *lexer, const bool *valid_symbols) {
         return false;
       }
       return true;
+    }
+    // in
+  } else if (lexer->lookahead == 'i') {
+    if (valid_symbols[IN]) {
+      lexer->result_symbol = IN;
+      advance(lexer);
+      if (lexer->lookahead == 'n') {
+        advance(lexer);
+        return is_token_end(lexer->lookahead) && check_operator_end(lexer);
+      }
     }
     // not in
   } else if (lexer->lookahead == 'n') {

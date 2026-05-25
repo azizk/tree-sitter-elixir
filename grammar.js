@@ -126,6 +126,7 @@ module.exports = grammar({
     $._before_unary_op,
 
     // See Ref 4. in the docs
+    $._in,
     $._not_in,
 
     // See Ref 5. in the docs
@@ -482,7 +483,7 @@ module.exports = grammar({
           $,
           prec.left,
           PREC.IN_OPS,
-          choice("in", alias($._not_in, "not in")),
+          choice(alias($._in, "in"), alias($._not_in, "not in")),
         ),
         binaryOp($, prec.left, PREC.XOR_OP, "^^^"),
         binaryOp($, prec.right, PREC.TERNARY_OP, "//"),
@@ -528,7 +529,7 @@ module.exports = grammar({
         ...COMP_OPS,
         ...REL_OPS,
         ...ARROW_OPS,
-        "in",
+        alias($._in, "in"),
         alias($._not_in, "not in"),
         "^^^",
         ...CONCAT_OPS,
